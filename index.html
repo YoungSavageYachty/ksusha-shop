@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>КСЮША — детская одежда оптом</title>
+<meta name="description" content="Детская одежда оптом на рынке Дордой. Выберите модели и цвета, заказ отправляется в WhatsApp.">
+<meta name="theme-color" content="#17233A">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://jkeiiggjwweezmjmjfmo.supabase.co">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17233A;
+    --mist: #EDF2F7;
+    --paper: #FFFFFF;
+    --tag: #FFD23F;
+    --berry: #D81E5B;
+    --muted: #5B6B82;
+    --line: #D6DEE8;
+    --wa: #1FA855;
+    --display: 'Unbounded', 'Golos Text', system-ui, sans-serif;
+    --body: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--mist);
+    color: var(--ink);
+    font: 400 16px/1.45 var(--body);
+  }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--berry); outline-offset: 2px; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- шапка ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--ink); color: #fff;
+    padding: 10px 16px calc(10px);
+  }
+  .top-in { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .logo { font: 800 22px/1 var(--display); letter-spacing: .02em; text-decoration: none; color: #fff; }
+  .logo small { display: block; font: 500 12px/1.3 var(--body); letter-spacing: 0; color: #B8C4D6; margin-top: 3px; }
+  .search {
+    flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px;
+    background: #24324D; border-radius: 12px; padding: 0 12px; height: 42px;
+  }
+  .search input { flex: 1; min-width: 0; border: 0; background: transparent; color: #fff; outline: none; }
+  .search input::placeholder { color: #93A1B8; }
+  .cart-btn {
+    position: relative; height: 42px; padding: 0 14px; border-radius: 12px; border: 0;
+    background: var(--tag); color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: 8px;
+  }
+  .cart-btn .n {
+    min-width: 22px; height: 22px; border-radius: 11px; background: var(--ink); color: #fff;
+    font-size: 12px; display: grid; place-items: center; padding: 0 6px;
+  }
+  @media (max-width: 640px) {
+    .top-in { flex-wrap: wrap; }
+    .search { order: 3; flex-basis: 100%; }
+    .logo { flex: 1; }
+  }
+
+  /* ---------- папки ---------- */
+  .folders { max-width: 1240px; margin: 0 auto; padding: 14px 16px 4px; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+  .folders::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none; border: 1.5px solid var(--line); background: var(--paper); border-radius: 999px;
+    padding: 7px 14px; font-weight: 600; font-size: 14px; color: var(--ink);
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  /* ---------- каталог ---------- */
+  main { max-width: 1240px; margin: 0 auto; padding: 12px 16px 96px; }
+  .note { color: var(--muted); font-size: 14px; margin: 4px 2px 14px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+  @media (min-width: 1040px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; } }
+
+  .card { all: unset; display: block; cursor: pointer; border-radius: 14px; }
+  .card:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+  .ph { position: relative; aspect-ratio: 3 / 4; background: var(--paper); border-radius: 14px; overflow: hidden; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .card.out .ph img { filter: grayscale(1) opacity(.55); }
+  .out-badge {
+    position: absolute; left: 10px; top: 10px; background: rgba(23,35,58,.86); color: #fff;
+    font-size: 12.5px; font-weight: 600; padding: 4px 9px; border-radius: 8px;
+  }
+
+  /* Ценник — как бумажная наклейка на рынке: жёлтый, с вырезом под нитку */
+  .tag {
+    position: absolute; left: 10px; bottom: 10px;
+    background: var(--tag); color: var(--ink);
+    padding: 6px 12px 6px 18px; border-radius: 4px 10px 10px 4px;
+    font: 800 15px/1.1 var(--display); letter-spacing: -.01em;
+    transform: rotate(-3deg); transform-origin: left bottom;
+    box-shadow: 0 2px 0 rgba(23,35,58,.18);
+  }
+  .tag::before {
+    content: ''; position: absolute; left: 6px; top: 50%; width: 6px; height: 6px; margin-top: -3px;
+    border-radius: 50%; background: var(--paper);
+  }
+  .tag span { display: block; font: 600 11px/1.2 var(--body); letter-spacing: 0; margin-top: 2px; }
+
+  .meta { padding: 9px 2px 0; }
+  .meta b { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta .sub { color: var(--muted); font-size: 13.5px; }
+  .swatches { display: flex; gap: 4px; margin-top: 7px; }
+  .swatches img, .swatches i {
+    width: 22px; height: 29px; border-radius: 5px; object-fit: cover; background: var(--paper);
+    border: 1.5px solid var(--paper); box-shadow: 0 0 0 1px var(--line);
+  }
+  .swatches i { display: grid; place-items: center; font: 600 11px var(--body); font-style: normal; color: var(--muted); }
+
+  .empty { text-align: center; padding: 60px 16px; color: var(--muted); }
+  .empty b { display: block; color: var(--ink); font-size: 18px; margin-bottom: 6px; }
+  .skeleton .ph { background: linear-gradient(90deg, #E3E9F1, #F3F6FA, #E3E9F1); background-size: 200% 100%; animation: sh 1.2s infinite linear; }
+  @keyframes sh { to { background-position: -200% 0; } }
+
+  /* ---------- окна (модель, корзина) ---------- */
+  .scrim { position: fixed; inset: 0; background: rgba(15,24,40,.55); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; z-index: 50; background: var(--paper);
+    left: 0; right: 0; bottom: 0; max-height: 92dvh; border-radius: 20px 20px 0 0;
+    transform: translateY(105%); transition: transform .26s cubic-bezier(.2,.8,.2,1);
+    display: flex; flex-direction: column;
+  }
+  .sheet.on { transform: none; }
+  @media (min-width: 900px) {
+    .sheet { left: auto; top: 0; width: 520px; max-height: none; border-radius: 0; transform: translateX(105%); }
+  }
+  .sheet-head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .sheet-head h2 { flex: 1; margin: 0; font: 800 18px/1.2 var(--display); }
+  .x { width: 40px; height: 40px; border-radius: 12px; border: 0; background: var(--mist); font-size: 22px; line-height: 1; }
+  .sheet-body { overflow-y: auto; padding: 16px; flex: 1; }
+  .sheet-foot { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--paper); }
+
+  @media (prefers-reduced-motion: reduce) { .sheet, .scrim { transition: none; } .skeleton .ph { animation: none; } }
+
+  /* модель */
+  .big { position: relative; aspect-ratio: 3 / 4; max-height: 46dvh; margin: 0 auto; border-radius: 14px; overflow: hidden; background: var(--mist); }
+  .big img { width: 100%; height: 100%; object-fit: cover; }
+  .colors { display: flex; gap: 8px; overflow-x: auto; padding: 12px 2px 4px; scrollbar-width: none; }
+  .colors::-webkit-scrollbar { display: none; }
+  .color { flex: none; width: 58px; border: 0; background: none; padding: 0; text-align: center; }
+  .color img { width: 58px; height: 77px; object-fit: cover; border-radius: 9px; border: 2.5px solid transparent; box-shadow: 0 0 0 1px var(--line); }
+  .color[aria-pressed="true"] img { border-color: var(--ink); box-shadow: none; }
+  .color.out img { filter: grayscale(1) opacity(.5); }
+  .color small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cname { font-weight: 700; font-size: 17px; margin: 10px 0 2px; }
+  .facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 12px 0 4px; font-size: 15px; }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; font-weight: 600; }
+  .price-line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 8px 0 2px; }
+  .price-line .p { font: 800 26px/1 var(--display); }
+  .price-line .pp { color: var(--muted); font-size: 14.5px; }
+
+  .buy { display: flex; gap: 10px; align-items: center; }
+  .stepper { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; height: 50px; }
+  .stepper button { width: 46px; height: 100%; border: 0; background: none; font-size: 22px; font-weight: 600; }
+  .stepper output { min-width: 64px; text-align: center; font-weight: 700; }
+  .primary {
+    flex: 1; height: 50px; border: 0; border-radius: 12px; background: var(--ink); color: #fff;
+    font-weight: 700; font-size: 16px;
+  }
+  .primary:disabled { background: #AEB8C6; cursor: default; }
+  .sheet-foot > .primary { width: 100%; }
+  .primary small { display: block; font-weight: 500; font-size: 12.5px; opacity: .8; margin-top: 1px; }
+  .buy .primary { line-height: 1.15; }
+  .wa { background: var(--wa); }
+
+  /* корзина */
+  .line { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .line img { width: 54px; height: 72px; object-fit: cover; border-radius: 8px; background: var(--mist); }
+  .line b { display: block; font-size: 15px; }
+  .line .sub { color: var(--muted); font-size: 13.5px; }
+  .line .warn { color: var(--berry); font-size: 13px; font-weight: 600; }
+  .line .stepper { height: 40px; }
+  .line .stepper button { width: 36px; font-size: 19px; }
+  .line .stepper output { min-width: 38px; }
+  .total { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 6px; }
+  .total .p { font: 800 22px/1 var(--display); }
+  .field { display: block; margin-top: 12px; }
+  .field span { display: block; font-size: 13.5px; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field textarea {
+    width: 100%; border: 1.5px solid var(--line); border-radius: 12px; padding: 11px 12px; background: var(--paper);
+  }
+  .field textarea { resize: vertical; min-height: 60px; }
+  .link { border: 0; background: none; color: var(--muted); text-decoration: underline; padding: 8px 0; font-size: 14px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 60;
+    background: var(--ink); color: #fff; padding: 11px 16px; border-radius: 12px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 32px);
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  footer { max-width: 1240px; margin: 0 auto; padding: 8px 16px 40px; color: var(--muted); font-size: 14px; }
+  footer a { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="./" id="logo">КСЮША<small>Детская одежда оптом, Дордой</small></a>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="#93A1B8" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="#93A1B8" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Артикул или название" autocomplete="off" aria-label="Поиск по артикулу или названию">
+    </label>
+    <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 4h2l2.2 11h10.6L20 7H6.2" stroke="#17233A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.5" fill="#17233A"/><circle cx="17" cy="19.5" r="1.5" fill="#17233A"/></svg>
+      <span class="n" id="cartN">0</span>
+    </button>
+  </div>
+</header>
+
+<nav class="folders" id="folders" aria-label="Папки"></nav>
+
+<main>
+  <p class="note" id="note">Цены за штуку. Продаём пачками — в пачке все размеры.</p>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</main>
+
+<footer id="foot"></footer>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="modelSheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="sheet-head"><h2 id="mTitle"></h2><button class="x" data-close aria-label="Закрыть">×</button></div>
+  <div class="sheet-body" id="mBody"></div>
+  <div class="sheet-foot" id="mFoot"></div>
+</section>
+
+<section class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cTitle" hidden>
+  <div class="sheet-head"><h2 id="cTitle">Корзина</h2><button class="x" data-close aria-label="Закрыть">×</button></div>
+  <div class="sheet-body" id="cBody"></div>
+  <div class="sheet-foot" id="cFoot"></div>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+'use strict';
+// ---------- настройки ----------
+const API = 'https://jkeiiggjwweezmjmjfmo.supabase.co';
+// Публичный ключ сайта: даёт только витрину магазина (функция shop_catalog), больше ничего
+const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImprZWlpZ2dqd3dlZXptam1qZm1vIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyMzIwNzksImV4cCI6MjEwOTgwODA3OX0.zQtX4UN8tyf2dyt9Og0BakVK2EDnEtpws6ygSyFiF0Y';
+const SHOP = (new URLSearchParams(location.search).get('shop') || 'ksusha').toLowerCase();
+const PHOTO = p => p ? `${API}/storage/v1/object/public/product-photos/${encodeURI(p)}` : '';
+
+// ---------- состояние ----------
+let cat = null;           // каталог: {title, whatsapp, folders, models}
+let folder = '';          // выбранная папка
+let query = '';
+const CART_KEY = `ksusha.cart.${SHOP}`;
+const BUYER_KEY = 'ksusha.buyer';
+let cart = load(CART_KEY, []);   // [{article, packs}]
+let buyer = load(BUYER_KEY, {name: '', phone: '', note: ''});
+
+function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } }
+function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const som = n => `${Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ')} сом`;
+
+// ---------- загрузка ----------
+async function fetchCatalog() {
+  const r = await fetch(`${API}/rest/v1/rpc/shop_catalog`, {
+    method: 'POST',
+    headers: {'apikey': KEY, 'Authorization': `Bearer ${KEY}`, 'Content-Type': 'application/json'},
+    body: JSON.stringify({p_slug: SHOP}),
+  });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+async function start() {
+  const cached = load(`ksusha.cat.${SHOP}`, null);
+  if (cached) { cat = cached; render(); } else renderSkeleton();
+  try {
+    const fresh = await fetchCatalog();
+    if (!fresh) { cat = null; renderClosed(); return; }
+    cat = fresh;
+    save(`ksusha.cat.${SHOP}`, fresh);
+    render();
+    openFromHash();
+  } catch (e) {
+    if (!cached) renderError();
+    else toast('Нет связи — показан каталог, сохранённый ранее');
+  }
+}
+
+// ---------- каталог ----------
+const byArticle = () => {
+  const m = new Map();
+  for (const md of cat?.models || []) for (const c of md.colors) m.set(c.article, {model: md, color: c});
+  return m;
+};
+
+function visibleModels() {
+  const q = query.trim().toLowerCase();
+  return (cat?.models || []).filter(m => {
+    if (folder && m.folder !== folder) return false;
+    if (!q) return true;
+    return m.model.toLowerCase().includes(q) || m.name.toLowerCase().includes(q)
+      || m.colors.some(c => c.article.toLowerCase().includes(q) || c.color.toLowerCase().includes(q));
+  });
+}
+
+function render() {
+  document.title = `${cat.title || 'КСЮША'} — детская одежда оптом`;
+  const used = new Set((cat.models || []).map(m => m.folder).filter(Boolean));
+  const folders = (cat.folders || []).filter(f => used.has(f));
+  $('#folders').innerHTML = folders.length < 2 ? '' :
+    [`<button class="chip" data-f="" aria-pressed="${folder === ''}">Все</button>`]
+      .concat(folders.map(f => `<button class="chip" data-f="${esc(f)}" aria-pressed="${folder === f}">${esc(f)}</button>`)).join('');
+  const list = visibleModels();
+  if (!list.length) {
+    $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><b>${query ? 'Ничего не найдено' : 'Здесь пока нет товаров'}</b>${query ? 'Проверьте артикул или поищите по названию.' : 'Загляните позже — каталог пополняется.'}</div>`;
+  } else {
+    $('#grid').innerHTML = list.map(card).join('');
+  }
+  $('#foot').innerHTML = cat.whatsapp
+    ? `Вопросы и заказ по телефону — <a href="https://wa.me/${esc(cat.whatsapp)}" target="_blank" rel="noopener">WhatsApp +${esc(fmtPhone(cat.whatsapp))}</a>`
+    : '';
+  renderCartCount();
+}
+
+function cover(m) { return m.colors.find(c => c.in_stock) || m.colors[0]; }
+
+function card(m) {
+  const c = cover(m);
+  const more = m.colors.length - 5;
+  const sw = m.colors.length > 1
+    ? `<div class="swatches">${m.colors.slice(0, 5).map(x => `<img src="${PHOTO(x.thumb)}" alt="" loading="lazy">`).join('')}${more > 0 ? `<i>+${more}</i>` : ''}</div>` : '';
+  return `<button class="card${m.in_stock ? '' : ' out'}" data-m="${esc(m.model)}" aria-label="${esc(m.name)}, модель ${esc(m.model)}, ${som(m.price)} за штуку${m.in_stock ? '' : ', нет в наличии'}">
+    <div class="ph">
+      <img src="${PHOTO(c.thumb)}" alt="" loading="lazy">
+      ${m.in_stock ? '' : '<span class="out-badge">Нет в наличии</span>'}
+      <span class="tag">${som(m.price)}<span>за штуку</span></span>
+    </div>
+    <div class="meta"><b>${esc(m.name || 'Модель ' + m.model)}</b><span class="sub">Модель ${esc(m.model)}${m.size ? ', размеры ' + esc(m.size) : ''}</span>${sw}</div>
+  </button>`;
+}
+
+function renderSkeleton() {
+  $('#grid').innerHTML = Array.from({length: 8}, () => '<div class="card skeleton"><div class="ph"></div></div>').join('');
+}
+function renderError() {
+  $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><b>Каталог не загрузился</b>Проверьте интернет и <button class="link" onclick="location.reload()">обновите страницу</button>.</div>`;
+}
+function renderClosed() {
+  $('#note').hidden = true;
+  $('#grid').innerHTML = `<div class="empty" style="grid-column:1/-1"><b>Магазин сейчас закрыт</b>Загляните позже.</div>`;
+}
+
+// ---------- окна ----------
+let openSheet = null;
+function show(sheet) {
+  if (openSheet && openSheet !== sheet) hide(openSheet, true);
+  sheet.hidden = false;
+  requestAnimationFrame(() => { sheet.classList.add('on'); $('#scrim').classList.add('on'); });
+  openSheet = sheet;
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => sheet.querySelector('.x')?.focus(), 50);
+}
+function hide(sheet, keep) {
+  sheet.classList.remove('on');
+  if (!keep) { $('#scrim').classList.remove('on'); document.body.style.overflow = ''; }
+  setTimeout(() => { if (!sheet.classList.contains('on')) sheet.hidden = true; }, 280);
+  if (openSheet === sheet) openSheet = null;
+  if (!keep && location.hash) history.replaceState(null, '', location.pathname + location.search);
+}
+
+// модель
+let curModel = null, curColor = null, packs = 1;
+function openModel(name, article) {
+  const m = (cat?.models || []).find(x => x.model === name);
+  if (!m) return;
+  curModel = m;
+  curColor = m.colors.find(c => c.article === article) || cover(m);
+  packs = 1;
+  drawModel();
+  show($('#modelSheet'));
+  history.replaceState(null, '', '#m=' + encodeURIComponent(m.model));
+}
+function drawModel() {
+  const m = curModel, c = curColor;
+  $('#mTitle').textContent = m.name || ('Модель ' + m.model);
+  $('#mBody').innerHTML = `
+    <div class="big"><img src="${PHOTO(c.photo)}" alt="${esc(m.name)}, ${esc(c.color)}"></div>
+    ${m.colors.length > 1 ? `<div class="colors" role="group" aria-label="Цвета">${m.colors.map(x => `
+      <button class="color${x.in_stock ? '' : ' out'}" data-a="${esc(x.article)}" aria-pressed="${x.article === c.article}" aria-label="${esc(x.color || x.article)}${x.in_stock ? '' : ', нет в наличии'}">
+        <img src="${PHOTO(x.thumb)}" alt=""><small>${esc(x.color || x.article)}${x.in_stock ? '' : '<br>нет'}</small>
+      </button>`).join('')}</div>` : ''}
+    <div class="cname">${esc(c.color || c.article)}${c.in_stock ? '' : ' — нет в наличии'}</div>
+    <div class="price-line"><span class="p">${som(c.price)}</span><span class="pp">за штуку, пачка ${c.pack} шт. — ${som(c.price * c.pack)}</span></div>
+    <dl class="facts">
+      <dt>Артикул</dt><dd>${esc(c.article)}</dd>
+      <dt>Модель</dt><dd>${esc(m.model)}</dd>
+      ${m.size ? `<dt>Размеры</dt><dd>${esc(m.size)}</dd>` : ''}
+      <dt>В пачке</dt><dd>${c.pack} шт.</dd>
+    </dl>`;
+  const inCart = cart.find(x => x.article === c.article);
+  $('#mFoot').innerHTML = c.in_stock ? `
+    <div class="buy">
+      <div class="stepper" aria-label="Количество пачек">
+        <button data-step="-1" aria-label="Меньше">−</button><output id="pk">${packs} пач.</output><button data-step="1" aria-label="Больше">+</button>
+      </div>
+      <button class="primary" id="add">${inCart ? 'Добавить ещё' : 'В корзину'}<small>${packs} пач. на ${som(c.price * c.pack * packs)}</small></button>
+    </div>
+    ${inCart ? `<p class="hint">В корзине: ${inCart.packs} пач. этого цвета.</p>` : ''}` :
+    `<button class="primary" disabled>Нет в наличии</button><p class="hint">Выберите другой цвет или спросите в WhatsApp, когда будет.</p>`;
+}
+
+// корзина
+function cartLines() {
+  const idx = byArticle();
+  return cart.map(x => ({...x, hit: idx.get(x.article)}));
+}
+function renderCartCount() {
+  const n = cart.reduce((s, x) => s + x.packs, 0);
+  $('#cartN').textContent = n;
+  $('#cartBtn').setAttribute('aria-label', `Корзина: ${n} пач.`);
+}
+function addToCart(article, n) {
+  const ex = cart.find(x => x.article === article);
+  if (ex) ex.packs += n; else cart.push({article, packs: n});
+  save(CART_KEY, cart);
+  renderCartCount();
+}
+function openCart() { drawCart(); show($('#cartSheet')); history.replaceState(null, '', '#cart'); }
+function drawCart() {
+  const lines = cartLines();
+  if (!lines.length) {
+    $('#cBody').innerHTML = `<div class="empty"><b>Корзина пуста</b>Откройте модель, выберите цвет и количество пачек.</div>`;
+    $('#cFoot').innerHTML = `<button class="primary" data-close>Смотреть каталог</button>`;
+    return;
+  }
+  let total = 0, totalPacks = 0;
+  const rows = lines.map(l => {
+    const h = l.hit;
+    if (!h) return `<div class="line"><img alt=""><div><b>${esc(l.article)}</b><span class="warn">Товара больше нет на сайте</span></div><button class="link" data-del="${esc(l.article)}">Убрать</button></div>`;
+    const c = h.color, sum = c.price * c.pack * l.packs;
+    if (c.in_stock) { total += sum; totalPacks += l.packs; }
+    return `<div class="line">
+      <img src="${PHOTO(c.thumb)}" alt="">
+      <div><b>${esc(h.model.name)} ${esc(c.color)}</b><span class="sub">${esc(c.article)}, ${c.pack} шт. в пачке</span><br>
+        ${c.in_stock ? `<span class="sub">${som(sum)}</span>` : '<span class="warn">Закончился — в заказ не попадёт</span>'}</div>
+      <div class="stepper"><button data-cstep="-1" data-a="${esc(c.article)}" aria-label="Меньше">−</button><output>${l.packs}</output><button data-cstep="1" data-a="${esc(c.article)}" aria-label="Больше">+</button></div>
+    </div>`;
+  }).join('');
+  $('#cBody').innerHTML = rows + `
+    <div class="total"><span>Итого: ${totalPacks} пач.</span><span class="p">${som(total)}</span></div>
+    <label class="field"><span>Ваше имя</span><input id="bName" autocomplete="name" value="${esc(buyer.name)}"></label>
+    <label class="field"><span>Телефон</span><input id="bPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+996" value="${esc(buyer.phone)}"></label>
+    <label class="field"><span>Комментарий (доставка, когда заберёте)</span><textarea id="bNote">${esc(buyer.note)}</textarea></label>
+    <button class="link" id="clear">Очистить корзину</button>`;
+  $('#cFoot').innerHTML = `<button class="primary wa" id="send" ${totalPacks ? '' : 'disabled'}>Отправить заказ в WhatsApp</button>
+    <p class="hint">Откроется WhatsApp с готовым сообщением — останется нажать «Отправить».</p>`;
+}
+
+function sendOrder() {
+  buyer = {name: $('#bName').value.trim(), phone: $('#bPhone').value.trim(), note: $('#bNote').value.trim()};
+  save(BUYER_KEY, buyer);
+  if (!buyer.name || buyer.phone.replace(/\D/g, '').length < 9) {
+    toast('Укажите имя и телефон — по ним мы подтвердим заказ');
+    (!buyer.name ? $('#bName') : $('#bPhone')).focus();
+    return;
+  }
+  let total = 0, n = 0, i = 0;
+  const rows = [];
+  for (const l of cartLines()) {
+    if (!l.hit || !l.hit.color.in_stock) continue;
+    const c = l.hit.color, sum = c.price * c.pack * l.packs;
+    total += sum; n += l.packs;
+    rows.push(`${++i}) ${c.article} — ${l.hit.model.name}${c.color ? ', ' + c.color : ''}: ${l.packs} пач. × ${c.pack} шт. × ${som(c.price)} = ${som(sum)}`);
+  }
+  const text = [
+    `Здравствуйте! Заказ с сайта ${location.host || 'ksusha.kg'}`,
+    `Имя: ${buyer.name}`,
+    `Телефон: ${buyer.phone}`,
+    '',
+    ...rows,
+    '',
+    `Итого: ${n} пач., ${som(total)}`,
+    buyer.note ? `Комментарий: ${buyer.note}` : '',
+  ].filter((s, k, a) => s !== '' || (a[k - 1] !== '' && k > 0)).join('\n');
+  const phone = (cat.whatsapp || '').replace(/\D/g, '');
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+}
+
+function fmtPhone(p) {
+  const d = String(p).replace(/\D/g, '');
+  return d.length === 12 ? `${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6,9)} ${d.slice(9)}` : d;
+}
+let tt;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2600); }
+
+function openFromHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('m=')) openModel(h.slice(2));
+  else if (h === 'cart') openCart();
+}
+
+// ---------- события ----------
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, [data-close]');
+  if (!t) { if (e.target.id === 'scrim' && openSheet) hide(openSheet); return; }
+  if (t.dataset.close !== undefined) { hide(openSheet); return; }
+  if (t.dataset.f !== undefined) { folder = t.dataset.f; render(); return; }
+  if (t.dataset.m !== undefined) { openModel(t.dataset.m); return; }
+  if (t.classList.contains('color')) { curColor = curModel.colors.find(c => c.article === t.dataset.a); packs = 1; drawModel(); return; }
+  if (t.dataset.step) { packs = Math.max(1, Math.min(999, packs + +t.dataset.step)); drawModel(); return; }
+  if (t.id === 'add') {
+    addToCart(curColor.article, packs);
+    toast(`В корзине: ${curColor.article}, ${packs} пач.`);
+    drawModel();
+    return;
+  }
+  if (t.id === 'cartBtn') { openCart(); return; }
+  if (t.dataset.cstep) {
+    const l = cart.find(x => x.article === t.dataset.a);
+    if (l) { l.packs += +t.dataset.cstep; if (l.packs <= 0) cart = cart.filter(x => x !== l); }
+    save(CART_KEY, cart); renderCartCount(); keepBuyer(); drawCart(); return;
+  }
+  if (t.dataset.del) { cart = cart.filter(x => x.article !== t.dataset.del); save(CART_KEY, cart); renderCartCount(); keepBuyer(); drawCart(); return; }
+  if (t.id === 'clear') { if (confirm('Очистить корзину?')) { cart = []; save(CART_KEY, cart); renderCartCount(); keepBuyer(); drawCart(); } return; }
+  if (t.id === 'send') { sendOrder(); return; }
+});
+function keepBuyer() {
+  if ($('#bName')) { buyer = {name: $('#bName').value, phone: $('#bPhone').value, note: $('#bNote').value}; save(BUYER_KEY, buyer); }
+}
+$('#scrim').addEventListener('click', () => openSheet && hide(openSheet));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && openSheet) hide(openSheet); });
+let qt;
+$('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value; if (cat) render(); }, 150); });
+window.addEventListener('hashchange', () => { if (!location.hash && openSheet) hide(openSheet); else openFromHash(); });
+
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "КСЮША — детская одежда оптом",
+  "short_name": "КСЮША",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#EDF2F7",
+  "theme_color": "#17233A",
+  "lang": "ru",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
