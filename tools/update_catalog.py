@@ -17,6 +17,7 @@ def catalog(slug):
 
 
 def main():
+    os.makedirs('data/ph', exist_ok=True)
     need = set()
     for slug in SHOPS:
         cat = catalog(slug)
