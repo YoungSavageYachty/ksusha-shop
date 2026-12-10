@@ -10,7 +10,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://jkeiiggjwweezmjmjfmo.supabase.co">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@500;600&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -195,6 +194,31 @@
   .field textarea { resize: vertical; min-height: 64px; }
   .text-btn { border: 0; background: none; padding: 10px 0; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; font-size: 14px; }
 
+  /* кабинет покупателя */
+  .acc-tabs { display: flex; gap: 6px; padding: 16px 0 4px; }
+  .acc-tabs button { flex: 1; height: 42px; border: 1px solid var(--line); border-radius: 21px; background: var(--paper); font-size: 14.5px; }
+  .acc-tabs button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .acc-form .primary { width: 100%; margin-top: 20px; }
+  .pw { position: relative; }
+  .pw input { padding-right: 50px; }
+  .eye { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border: 0; background: none; border-radius: 21px; display: grid; place-items: center; }
+  .eye[aria-pressed="true"] .slash { display: none; }
+  .acc-err { color: #A23B4E; font-size: 14px; margin-top: 12px; min-height: 1em; }
+  .who { padding: 18px 0 14px; border-bottom: 1px solid var(--line); }
+  .who b { display: block; font: 500 26px/1.15 var(--serif); }
+  .who span { color: var(--soft); font-size: 14px; }
+  .badge { display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 14px; font-size: 13px; background: var(--surface); color: var(--soft); }
+  .badge.ok { background: #E7F3EC; color: var(--ok); }
+  .orders h3 { font: 500 22px/1.2 var(--serif); margin: 22px 0 6px; }
+  .order { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .order .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+  .order .st { font-size: 13px; color: var(--soft); }
+  .order .st.new { color: #8A5A00; }
+  .order .st.done { color: var(--ok); }
+  .order .what { color: var(--soft); font-size: 13.5px; margin-top: 4px; }
+  .acc-links { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 12px; }
+  .from { padding: 16px 0 4px; color: var(--soft); font-size: 14px; }
+  .from b { color: var(--ink); font-weight: 500; }
   .toast { position: fixed; left: 50%; bottom: 26px; z-index: 70; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
     background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 26px; font-size: 14.5px; transition: opacity .2s, transform .2s; max-width: calc(100% - 32px); }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
@@ -214,6 +238,10 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" stroke="#24212B" stroke-width="1.7" stroke-linejoin="round"/></svg>
         <span class="label">Написать нам</span>
       </a>
+      <button class="icon-btn" id="accBtn" aria-label="Вход для покупателей">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" stroke="#24212B" stroke-width="1.7"/><path d="M4.8 20c.9-3.7 3.8-5.6 7.2-5.6s6.3 1.9 7.2 5.6" stroke="#24212B" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="label" id="accLabel">Войти</span>
+      </button>
       <button class="icon-btn" id="cartBtn" aria-label="Корзина">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z" stroke="#24212B" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" stroke="#24212B" stroke-width="1.7"/></svg>
         <span class="label">Корзина</span><span class="count" id="cartN" data-zero>0</span>
@@ -227,7 +255,7 @@
     <div>
       <h1>Детская одежда оптом</h1>
       <p>Для магазинов по всему СНГ. Продаём пачками: в каждой пачке полный размерный ряд одного цвета.</p>
-      <p>Соберите заказ на сайте — он придёт нам в WhatsApp, мы подтвердим наличие и договоримся о доставке.</p>
+      <p>Соберите заказ на сайте — он придёт нам в WhatsApp, мы подтвердим наличие и договоримся о доставке. Зарегистрируйтесь, чтобы видеть свои заказы и повторять их в один клик.</p>
       <p class="social">Новинки и поступления — в <a href="https://www.instagram.com/ksusha_dettovary/" target="_blank" rel="noopener">Instagram</a> и <a href="https://t.me/Ksusha_det_tovary" target="_blank" rel="noopener">Telegram-канале</a>.</p>
       <div class="facts" id="facts"></div>
     </div>
@@ -257,6 +285,11 @@
   <div class="panel-foot" id="cFoot"></div>
 </section>
 
+<section class="panel cart" id="accPanel" role="dialog" aria-modal="true" aria-labelledby="aTitle" hidden>
+  <div class="panel-head"><h2 id="aTitle">Кабинет</h2><button class="close" data-close aria-label="Закрыть">×</button></div>
+  <div class="panel-body" id="aBody"></div>
+</section>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -268,12 +301,64 @@ const SHOP = (new URLSearchParams(location.search).get('shop') || 'ksusha').toLo
 // Соцсети магазина
 const INSTAGRAM = 'https://www.instagram.com/ksusha_dettovary/';
 const TELEGRAM = 'https://t.me/Ksusha_det_tovary';
-const PHOTO = p => p ? `${API}/storage/v1/object/public/product-photos/${encodeURI(p)}` : '';
+// Фото — напрямую из облака. Если у покупателя облако недоступно (бывает у части операторов в России),
+// картинка подменяется копией миниатюры с этого же сайта (папка data/ph, её обновляет робот GitHub).
+const STORAGE = `${API}/storage/v1/object/public/product-photos/`;
+const PHOTO = p => !p ? '' : STORAGE + encodeURI(p);
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (!(img instanceof HTMLImageElement) || !img.src.startsWith(STORAGE) || img.dataset.fb) return;
+  img.dataset.fb = '1';
+  const path = decodeURI(img.src.slice(STORAGE.length)).replace(/(?<!_t)\.jpg$/, '_t.jpg');
+  img.src = 'data/ph/' + path;
+}, true);
+
+// Запрос с ограничением по времени: если облако не отвечает, быстро переходим к запасному пути
+async function timed(url, opts = {}, ms = 9000) {
+  const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+  try { return await fetch(url, {...opts, signal: ac.signal}); } finally { clearTimeout(t); }
+}
 
 let cat = null, folder = '', query = '';
 const CART_KEY = `ksusha.cart.${SHOP}`, BUYER_KEY = 'ksusha.buyer';
 let cart = load(CART_KEY, []);
 let buyer = load(BUYER_KEY, {name: '', phone: '', city: '', note: ''});
+
+const SESSION_KEY = `ksusha.session.${SHOP}`;
+let session = load(SESSION_KEY, null);   // {token, buyer}
+let me = null;                           // {buyer, orders} — загружается при открытии кабинета
+
+const ERR = {
+  bad_login: 'Неверный телефон или пароль', locked: 'Много неверных попыток. Подождите минуту и попробуйте снова — или напишите нам в WhatsApp, зададим новый пароль',
+  use_site: 'Обновите страницу и попробуйте ещё раз',
+  blocked: 'Доступ закрыт. Напишите нам в WhatsApp', phone_taken: 'Этот номер уже зарегистрирован — войдите',
+  bad_phone: 'Проверьте номер телефона', bad_password: 'Пароль — от 6 символов', bad_name: 'Укажите имя',
+  too_many: 'Слишком много запросов. Попробуйте позже', no_session: 'Войдите заново',
+  no_products: 'Этих товаров уже нет в каталоге — обновите корзину', missing_products: 'Часть товаров пропала из каталога — обновите корзину',
+  bad_contact: 'Укажите имя и телефон', empty: 'Корзина пуста', shop_closed: 'Магазин сейчас закрыт',
+};
+async function rpc(fn, args) {
+  let r;
+  try {
+    r = await timed(`${API}/rest/v1/rpc/${fn}`, {method: 'POST',
+      headers: {'apikey': KEY, 'Authorization': `Bearer ${KEY}`, 'Content-Type': 'application/json'}, body: JSON.stringify(args)}, 15000);
+  } catch { throw new Error('Нет связи с сервером. Проверьте интернет и попробуйте ещё раз'); }
+  const text = await r.text();
+  let data = null; try { data = text ? JSON.parse(text) : null; } catch {}
+  if (!r.ok) {
+    const code = data?.message || data?.error || '';
+    if (code === 'no_session') signedOut();
+    throw new Error(ERR[code] || 'Нет связи. Попробуйте ещё раз');
+  }
+  if (data && data.error) throw new Error(ERR[data.error] || 'Ошибка');
+  return data;
+}
+function signedIn(res) { session = {token: res.token, buyer: res.buyer}; save(SESSION_KEY, session); me = null; accLabel(); }
+function signedOut() { session = null; me = null; try { localStorage.removeItem(SESSION_KEY); } catch {} accLabel(); }
+function accLabel() {
+  $('#accLabel').textContent = session ? 'Кабинет' : 'Войти';
+  $('#accBtn').setAttribute('aria-label', session ? 'Кабинет покупателя' : 'Вход для покупателей');
+}
 
 function load(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } }
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
@@ -283,11 +368,18 @@ const som = n => `${Math.round(n).toLocaleString('ru-RU').replace(/ /g, ' ')} �
 const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 12 || h > 14) ? b : c; };
 
 async function fetchCatalog() {
-  const r = await fetch(`${API}/rest/v1/rpc/shop_catalog`, {
-    method: 'POST',
-    headers: {'apikey': KEY, 'Authorization': `Bearer ${KEY}`, 'Content-Type': 'application/json'},
-    body: JSON.stringify({p_slug: SHOP}),
-  });
+  // 1) напрямую из облака — самые свежие остатки
+  try {
+    const r = await timed(`${API}/rest/v1/rpc/shop_catalog`, {
+      method: 'POST',
+      headers: {'apikey': KEY, 'Authorization': `Bearer ${KEY}`, 'Content-Type': 'application/json'},
+      body: JSON.stringify({p_slug: SHOP}),
+    });
+    if (r.ok) return r.json();
+  } catch {}
+  // 2) запасная копия на этом сайте (обновляется каждые 10–15 минут)
+  const r = await fetch(`data/catalog_${encodeURIComponent(SHOP)}.json?v=${Math.floor(Date.now() / 300000)}`);
+  if (r.status === 404) return null;
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }
@@ -461,40 +553,164 @@ function drawCart() {
   }).join('');
   $('#cBody').innerHTML = rows + `
     <div class="sum"><span>${n} ${plural(n, 'пачка', 'пачки', 'пачек')}</span><b>${som(total)}</b></div>
-    <label class="field"><span>Имя или название магазина</span><input id="bName" autocomplete="organization" value="${esc(buyer.name)}"></label>
+    ${session ? `<div class="from">Заказ от <b>${esc(session.buyer.shop_name || session.buyer.name)}</b>, +${esc(fmtPhone(session.buyer.phone))}${session.buyer.city ? ', ' + esc(session.buyer.city) : ''}
+        <button class="text-btn" data-acc>Изменить</button></div>`
+      : `<label class="field"><span>Имя или название магазина</span><input id="bName" autocomplete="organization" value="${esc(buyer.name)}"></label>
     <label class="field"><span>Телефон для связи</span><input id="bPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+996 / +7 / +998" value="${esc(buyer.phone)}"></label>
     <label class="field"><span>Город</span><input id="bCity" autocomplete="address-level2" value="${esc(buyer.city || '')}"></label>
+    <p class="hint">Уже покупали у нас? <button class="text-btn" data-acc>Войдите</button> — и заказы сохранятся в кабинете.</p>`}
     <label class="field"><span>Комментарий: доставка, сроки</span><textarea id="bNote">${esc(buyer.note)}</textarea></label>
     <button class="text-btn" id="clear">Очистить корзину</button>`;
   $('#cFoot').innerHTML = `<button class="primary wa" id="send" ${n ? '' : 'disabled'}>Отправить заказ в WhatsApp</button>
     <p class="hint">Откроется WhatsApp с готовым списком — останется нажать «Отправить».</p>`;
 }
 function keepBuyer() {
-  if (!$('#bName')) return;
-  buyer = {name: $('#bName').value.trim(), phone: $('#bPhone').value.trim(), city: $('#bCity').value.trim(), note: $('#bNote').value.trim()};
+  if (!$('#bNote')) return;
+  if ($('#bName')) buyer = {...buyer, name: $('#bName').value.trim(), phone: $('#bPhone').value.trim(), city: $('#bCity').value.trim()};
+  buyer.note = $('#bNote').value.trim();
   save(BUYER_KEY, buyer);
 }
-function sendOrder() {
+let sending = false;
+async function sendOrder() {
+  if (sending) return;
   keepBuyer();
-  if (!buyer.name || buyer.phone.replace(/\D/g, '').length < 9) {
+  const who = session ? session.buyer : buyer;
+  if (!session && (!buyer.name || buyer.phone.replace(/\D/g, '').length < 9)) {
     toast('Укажите имя и телефон — по ним мы подтвердим заказ');
     (!buyer.name ? $('#bName') : $('#bPhone')).focus(); return;
   }
-  let total = 0, n = 0, i = 0; const rows = [];
-  for (const l of lines()) {
-    if (!l.hit || !l.hit.color.in_stock) continue;
-    const c = l.hit.color, s = c.price * c.pack * l.packs; total += s; n += l.packs;
-    rows.push(`${++i}. ${c.article}, ${l.hit.model.name}${c.color ? ', ' + c.color : ''}: ${l.packs} пач. × ${c.pack} шт. × ${som(c.price)} = ${som(s)}`);
+  const ls = lines().filter(l => l.hit && l.hit.color.in_stock);
+  if (!ls.length) return;
+  // окно WhatsApp открываем сразу по нажатию — иначе телефон его заблокирует
+  const w = window.open('', '_blank');
+  sending = true; $('#send').disabled = true; $('#send').textContent = 'Сохраняем заказ…';
+  let order = null;
+  try {
+    order = await rpc('shop_place_order', {p_slug: SHOP, p_token: session?.token || '',
+      p_items: ls.map(l => ({article: l.article, packs: l.packs})),
+      p_contact: session ? {} : {name: buyer.name, phone: buyer.phone, city: buyer.city},
+      p_comment: buyer.note || ''});
+  } catch (e) {
+    if (/каталог/.test(e.message)) { sending = false; w?.close(); toast(e.message); start(); drawCart(); return; }
+    toast('Заказ не сохранился на сайте, но уйдёт в WhatsApp');
   }
-  const text = [`Здравствуйте! Заказ с сайта ${location.host || 'ksusha.kg'}`, `Покупатель: ${buyer.name}`, `Телефон: ${buyer.phone}`,
-    buyer.city ? `Город: ${buyer.city}` : null, '', ...rows, '', `Итого: ${n} пач., ${som(total)}`,
+  const rows = (order?.items || ls.map(l => ({article: l.article, name: l.hit.model.name, color: l.hit.color.color,
+      packs: l.packs, pack: l.hit.color.pack, price: l.hit.color.price, sum: l.hit.color.price * l.hit.color.pack * l.packs})))
+    .map((x, i) => `${i + 1}. ${x.article}, ${x.name}${x.color ? ', ' + x.color : ''}: ${x.packs} пач. × ${x.pack} шт. × ${som(x.price)} = ${som(x.sum)}`);
+  const total = order ? order.total : ls.reduce((s, l) => s + l.hit.color.price * l.hit.color.pack * l.packs, 0);
+  const n = ls.reduce((s, l) => s + l.packs, 0);
+  const text = [`Здравствуйте! ${order ? `Заказ №${order.number}` : 'Заказ'} с сайта ${location.host || 'ksusha.kg'}`,
+    `Покупатель: ${who.shop_name ? who.shop_name + ' (' + who.name + ')' : who.name}`, `Телефон: ${who.phone}`,
+    who.city ? `Город: ${who.city}` : null, '', ...rows, '', `Итого: ${n} пач., ${som(total)}`,
     buyer.note ? `Комментарий: ${buyer.note}` : null].filter(s => s !== null).join('\n');
-  window.open(`https://wa.me/${(cat.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  const url = `https://wa.me/${(cat.whatsapp || '').replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+  if (w) { w.opener = null; w.location.href = url; } else location.href = url;
+  sending = false;
+  if (order) {
+    cart = []; save(CART_KEY, cart); buyer.note = ''; save(BUYER_KEY, buyer); countCart(); me = null;
+    $('#cBody').innerHTML = `<div class="empty"><b>Заказ №${order.number} принят</b>Мы получили его и свяжемся с вами, чтобы подтвердить наличие и доставку.${session ? '<br>Он сохранён в вашем кабинете.' : ''}</div>`;
+    $('#cFoot').innerHTML = `<button class="primary" data-close>Вернуться в каталог</button>`;
+  } else drawCart();
 }
 
-function fmtPhone(d) { return d.length === 12 ? `${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6,9)} ${d.slice(9)}` : d; }
+// ---------- кабинет ----------
+let accMode = 'login', accBusy = false;
+const ST = {new: 'Новый', accepted: 'Принят', done: 'Выполнен', cancelled: 'Отменён'};
+function openAcc() { drawAcc(); show($('#accPanel')); history.replaceState(null, '', '#account'); if (session) loadMe(); }
+async function loadMe() {
+  try { me = await rpc('shop_me', {p_token: session.token}); session.buyer = me.buyer; save(SESSION_KEY, session); }
+  catch (e) { if (!session) { drawAcc(); return; } toast(e.message); }
+  if (open === $('#accPanel')) drawAcc();
+}
+function field(id, label, attrs = '', value = '') {
+  // У пароля — кнопка «показать/скрыть»
+  if (attrs.includes('type="password"')) return `<label class="field"><span>${label}</span><div class="pw"><input id="${id}" ${attrs} value="${esc(value)}"><button type="button" class="eye" data-eye="${id}" aria-label="Показать пароль" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" stroke="#6E6876" stroke-width="1.7" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="#6E6876" stroke-width="1.7"/><path class="slash" d="M4 20 20 4" stroke="#6E6876" stroke-width="1.7" stroke-linecap="round"/></svg></button></div></label>`;
+  return `<label class="field"><span>${label}</span><input id="${id}" ${attrs} value="${esc(value)}"></label>`;
+}
+function drawAcc() {
+  const b = $('#aBody');
+  if (!session) {
+    $('#aTitle').textContent = accMode === 'login' ? 'Вход' : 'Регистрация';
+    b.innerHTML = `<div class="acc-tabs"><button data-mode="login" aria-pressed="${accMode === 'login'}">Вход</button><button data-mode="reg" aria-pressed="${accMode === 'reg'}">Регистрация</button></div>
+      <form class="acc-form" id="accForm" novalidate>
+      ${accMode === 'reg' ? field('rName', 'Ваше имя', 'autocomplete="name" required') + field('rCity', 'Город', 'autocomplete="address-level2"') : ''}
+      ${field('rPhone', 'Телефон', 'type="tel" inputmode="tel" autocomplete="tel" placeholder="+996 / +7 / +998" required', accMode === 'reg' ? buyer.phone : '')}
+      ${field('rPass', accMode === 'reg' ? 'Придумайте пароль, от 6 символов' : 'Пароль', `type="password" autocomplete="${accMode === 'reg' ? 'new-password' : 'current-password'}" required minlength="6"`)}
+      <div class="acc-err" id="accErr" role="alert"></div>
+      <button class="primary" type="submit">${accMode === 'login' ? 'Войти' : 'Зарегистрироваться'}</button>
+      <p class="hint">${accMode === 'login' ? 'Забыли пароль? Напишите нам в WhatsApp — мы зададим новый.'
+        : 'Без SMS. Заказывать можно сразу — аккаунт подтвердится после первого завершённого заказа.'}</p>
+      </form>`;
+    if (accMode === 'reg') { $('#rName').value = buyer.name || ''; $('#rCity').value = buyer.city || ''; }
+    return;
+  }
+  const u = (me && me.buyer) || session.buyer, orders = me ? me.orders : null;
+  $('#aTitle').textContent = 'Кабинет';
+  if (accMode === 'edit' || accMode === 'pass') {
+    b.innerHTML = `<form class="acc-form" id="accForm" novalidate>
+      ${accMode === 'edit' ? field('eName', 'Ваше имя', 'autocomplete="name"', u.name) + field('eCity', 'Город', 'autocomplete="address-level2"', u.city)
+        : field('pOld', 'Текущий пароль', 'type="password" autocomplete="current-password"') + field('pNew', 'Новый пароль, от 6 символов', 'type="password" autocomplete="new-password"')}
+      <div class="acc-err" id="accErr" role="alert"></div>
+      <button class="primary" type="submit">Сохранить</button>
+      <button class="text-btn" type="button" data-mode="home">Отмена</button></form>`;
+    return;
+  }
+  b.innerHTML = `<div class="who"><b>${esc(u.shop_name || u.name)}</b>
+      <span>${u.shop_name ? esc(u.name) + ', ' : ''}+${esc(fmtPhone(u.phone))}${u.city ? ', ' + esc(u.city) : ''}</span><br>
+      ${u.status === 'active' ? '<span class="badge ok">Подтверждён</span>' : '<span class="badge">Ждёт подтверждения — аккаунт подтвердится после завершённого заказа</span>'}
+      <div class="acc-links"><button class="text-btn" data-mode="edit">Изменить данные</button><button class="text-btn" data-mode="pass">Сменить пароль</button><button class="text-btn" id="logout">Выйти</button></div></div>
+    <div class="orders"><h3>Мои заказы</h3>
+    ${orders === null ? '<p class="hint">Загружаем…</p>' : !orders.length ? '<p class="hint">Заказов пока нет. Соберите корзину и отправьте заказ — он появится здесь.</p>'
+      : orders.map(o => {
+          const packs = o.items.reduce((s, x) => s + x.packs, 0);
+          return `<div class="order"><div class="row"><b>№${o.number}</b><span class="st ${o.status}">${ST[o.status] || o.status}</span></div>
+            <div class="row"><span class="what">${new Date(o.created_at).toLocaleDateString('ru-RU')}, ${packs} ${plural(packs, 'пачка', 'пачки', 'пачек')}</span><span>${som(o.total)}</span></div>
+            <div class="what">${o.items.slice(0, 4).map(x => esc(x.article)).join(', ')}${o.items.length > 4 ? ` и ещё ${o.items.length - 4}` : ''}</div>
+            <button class="text-btn" data-repeat="${o.number}">Повторить заказ</button></div>`;
+        }).join('')}</div>`;
+}
+async function submitAcc(e) {
+  e.preventDefault();
+  if (accBusy) return;
+  const err = m => { $('#accErr').textContent = m; };
+  const v = id => ($('#' + id)?.value || '').trim();
+  accBusy = true; const btn = $('#accForm button[type=submit]'); btn.disabled = true;
+  try {
+    if (accMode === 'login') {
+      if (v('rPhone').replace(/\D/g, '').length < 9) throw new Error(ERR.bad_phone);
+      signedIn(await rpc('shop_login', {p_slug: SHOP, p_phone: v('rPhone'), p_password: $('#rPass').value}));
+      accMode = 'home'; toast('Вы вошли'); drawAcc(); loadMe();
+    } else if (accMode === 'reg') {
+      if (v('rName').length < 2) throw new Error(ERR.bad_name);
+      if (v('rPhone').replace(/\D/g, '').length < 9) throw new Error(ERR.bad_phone);
+      if ($('#rPass').value.length < 6) throw new Error(ERR.bad_password);
+      signedIn(await rpc('shop_register', {p_slug: SHOP, p_phone: v('rPhone'), p_password: $('#rPass').value,
+        p_name: v('rName'), p_shop_name: '', p_city: v('rCity')}));
+      accMode = 'home'; toast('Готово! Вы зарегистрированы'); drawAcc(); loadMe();
+    } else if (accMode === 'edit') {
+      if (v('eName').length < 2) throw new Error(ERR.bad_name);
+      session.buyer = await rpc('shop_update_profile', {p_token: session.token, p_name: v('eName'), p_shop_name: session.buyer.shop_name || '', p_city: v('eCity')});
+      save(SESSION_KEY, session); if (me) me.buyer = session.buyer; accMode = 'home'; toast('Сохранено'); drawAcc();
+    } else if (accMode === 'pass') {
+      if ($('#pNew').value.length < 6) throw new Error(ERR.bad_password);
+      await rpc('shop_change_password', {p_token: session.token, p_old: $('#pOld').value, p_new: $('#pNew').value});
+      accMode = 'home'; toast('Пароль изменён'); drawAcc();
+    }
+  } catch (x) { if ($('#accErr')) err(x.message); else toast(x.message); }
+  finally { accBusy = false; if (btn.isConnected) btn.disabled = false; }
+}
+function repeatOrder(number) {
+  const o = me?.orders.find(x => x.number === number); if (!o) return;
+  const i = index(); let added = 0, gone = 0;
+  for (const x of o.items) { const h = i.get(x.article); if (h && h.color.in_stock) { addToCart(x.article, x.packs); added++; } else gone++; }
+  if (!added) { toast('Этих товаров сейчас нет в наличии'); return; }
+  if (gone) toast(`Добавлено ${added}, нет в наличии: ${gone}`);
+  openCart();
+}
+
+function fmtPhone(d) { d = String(d || ''); return d.length === 12 ? `${d.slice(0,3)} ${d.slice(3,6)} ${d.slice(6,9)} ${d.slice(9)}` : d.length === 11 && d[0] === '7' ? `7 ${d.slice(1,4)} ${d.slice(4,7)} ${d.slice(7,9)} ${d.slice(9)}` : d; }
 let tt; function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('on'), 2600); }
-function fromHash() { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('m=')) openModel(h.slice(2)); else if (h === 'cart') openCart(); }
+function fromHash() { const h = decodeURIComponent(location.hash.slice(1)); if (h.startsWith('m=')) openModel(h.slice(2)); else if (h === 'cart') openCart(); else if (h === 'account') { accMode = session ? 'home' : 'login'; openAcc(); } }
 
 document.addEventListener('click', e => {
   const t = e.target.closest('button');
@@ -506,6 +722,16 @@ document.addEventListener('click', e => {
   if (t.dataset.step) { packs = Math.max(1, Math.min(999, packs + +t.dataset.step)); drawModel(); return; }
   if (t.hasAttribute('data-add')) { addToCart(pc.article, packs); toast(`Добавлено: ${pc.article}, ${packs} пач.`); drawModel(); return; }
   if (t.id === 'cartBtn') return openCart();
+  if (t.id === 'accBtn' || t.hasAttribute('data-acc')) { keepBuyer(); accMode = session ? 'home' : 'login'; return openAcc(); }
+  if (t.dataset.eye) {
+    const i = $('#' + t.dataset.eye), on = i.type === 'password';
+    i.type = on ? 'text' : 'password';
+    t.setAttribute('aria-pressed', on); t.setAttribute('aria-label', on ? 'Скрыть пароль' : 'Показать пароль');
+    return;
+  }
+  if (t.dataset.mode) { accMode = t.dataset.mode; drawAcc(); return; }
+  if (t.id === 'logout') { rpc('shop_logout', {p_token: session.token}).catch(() => {}); signedOut(); accMode = 'login'; drawAcc(); toast('Вы вышли'); return; }
+  if (t.dataset.repeat) return repeatOrder(+t.dataset.repeat);
   if (t.dataset.cs) {
     keepBuyer();
     const l = cart.find(x => x.article === t.dataset.a);
@@ -516,10 +742,12 @@ document.addEventListener('click', e => {
   if (t.id === 'clear') { if (confirm('Очистить корзину?')) { keepBuyer(); cart = []; save(CART_KEY, cart); countCart(); drawCart(); } return; }
   if (t.id === 'send') return sendOrder();
 });
+document.addEventListener('submit', e => { if (e.target.id === 'accForm') submitAcc(e); });
 $('#scrim').addEventListener('click', () => open && hide(open));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) hide(open); });
 let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { query = e.target.value; if (cat) render(); }, 150); });
 window.addEventListener('hashchange', () => { if (!location.hash && open) hide(open); else fromHash(); });
+accLabel();
 start();
 </script>
 </body>

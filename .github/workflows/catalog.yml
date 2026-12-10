@@ -1,0 +1,21 @@
+name: Запасная копия каталога
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: catalog
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/update_catalog.py
+      - name: Сохранить, если что-то поменялось
+        run: |
+          git add -A data
+          if git diff --cached --quiet; then echo "без изменений"; exit 0; fi
+          git -c user.name="catalog-bot" -c user.email="actions@users.noreply.github.com" commit -q -m "Каталог: обновление копии"
+          git push
